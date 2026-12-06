@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="知览 ZhiLens 知乎黑客松评审演示">
+  <title>知览 ZhiLens · 评审演示</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="brand"><img src="logo.png" width="58" height="58" alt=""><span>知览 <strong>ZhiLens</strong></span></div>
+      <h1>把不同回答放在一起看</h1>
+      <p>从知乎讨论中提炼立场与论据，比较共识与分歧，回到原始回答核对。</p>
+    </header>
+    <section class="panel controls" aria-labelledby="sample-heading">
+      <div class="section-heading">
+        <div><h2 id="sample-heading">选择一个讨论示例</h2><p class="muted">评审演示使用模拟回答、预设分析和预设追问。无需登录。</p></div>
+        <span class="tag">预设演示</span>
+      </div>
+      <label for="example">讨论问题</label>
+      <div class="actions"><select id="example" disabled></select><button id="run" disabled>开始分析</button></div>
+      <details><summary>查看示例回答</summary><ol id="answers"></ol></details>
+      <p id="load-status" role="status"></p>
+    </section>
+    <section id="report" hidden aria-labelledby="report-title">
+      <div class="section-heading"><div><p class="eyebrow">分析报告</p><h2 id="report-title" tabindex="-1"></h2></div><span class="tag">模拟回答</span></div>
+      <article class="panel"><h3>核心摘要</h3><p id="summary"></p></article>
+      <article class="panel">
+        <h3>观点分类与对比</h3>
+        <div class="table-scroll" role="region" aria-label="观点对比表" tabindex="0">
+          <table><thead><tr><th scope="col">观点类别</th><th scope="col">主要立场</th><th scope="col">核心论据</th><th scope="col">来自</th></tr></thead><tbody id="views"></tbody></table>
+        </div>
+      </article>
+      <div class="columns">
+        <article class="panel"><h3>共识</h3><ul id="consensus"></ul></article>
+        <article class="panel"><h3>分歧</h3><ul id="disagreements"></ul></article>
+      </div>
+      <article class="panel">
+        <h3>继续追问</h3>
+        <div id="prompts" class="actions"></div>
+        <div id="history" aria-live="polite"></div>
+      </article>
+      <div class="actions export">
+        <button id="download">下载 Markdown 报告</button>
+        <button id="copy" class="secondary">复制 Markdown</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </section>
+    <footer>知乎黑客松 S3 · AI × 知识与探索</footer>
+  </main>
+</body>
+</html>
